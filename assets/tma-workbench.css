@@ -1,0 +1,1036 @@
+/* ============================================================================
+ * TMA Evidence Workbench — macOS Numbers × Marvis × iOS Liquid Glass HIG
+ * Built on via54-marvis-hig.css (v6.0) tokens
+ * ============================================================================ */
+
+:root,
+[data-theme="light"] {
+  --tma-row-divider: rgba(0, 0, 0, 0.06);
+  --tma-row-hover: rgba(8, 102, 255, 0.045);
+  --tma-row-selected: rgba(8, 102, 255, 0.08);
+  --tma-thead-bg: #F8F9FB;
+  --tma-bar-track: rgba(15, 15, 15, 0.06);
+}
+
+[data-theme="dark"] {
+  --tma-row-divider: rgba(255, 255, 255, 0.08);
+  --tma-row-hover: rgba(10, 132, 255, 0.10);
+  --tma-row-selected: rgba(10, 132, 255, 0.16);
+  --tma-thead-bg: #23252B;
+  --tma-bar-track: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  min-height: 100dvh;
+  padding-bottom: 48px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Top Floating Liquid Glass Navbar Adjustments
+ * ---------------------------------------------------------------------------- */
+.tma-navbar {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.tma-navbar .v54-nav-inner {
+  max-width: 1480px;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-2) var(--v54-space-4);
+}
+
+.tma-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v54-space-3);
+  min-width: 0;
+}
+
+.tma-brand-wrap .v54-nav-brand img {
+  height: 30px;
+  width: auto;
+}
+
+.tma-nav-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--v54-space-2);
+  min-width: 0;
+}
+
+.tma-nav-spotlight {
+  flex: 1 1 320px;
+  max-width: 460px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: var(--v54-radius-pill);
+  box-shadow: var(--v54-shadow-xs), var(--v54-specular-top);
+}
+
+.tma-spotlight-clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--v54-radius-pill);
+  border: 0;
+  background: var(--v54-subtle);
+  color: var(--v54-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tma-spotlight-clear.is-visible {
+  display: inline-flex;
+}
+
+.tma-spotlight-clear:hover {
+  background: var(--v54-subtle-hover);
+  color: var(--v54-text);
+}
+
+.tma-main {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 2.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Hero Title & Floating Frosted Workbench Toolbar
+ * ---------------------------------------------------------------------------- */
+.tma-sheet-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--v54-space-4);
+  padding: var(--v54-space-3) var(--v54-space-2) 0;
+}
+
+.tma-title-block h1 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--v54-text);
+}
+
+.tma-subtitle {
+  margin: 6px 0 0;
+  font-size: var(--v54-text-sm);
+  color: var(--v54-text-secondary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+}
+
+.tma-toolbar-glass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-3) var(--v54-space-4);
+  border-radius: var(--v54-radius-card-lg);
+  background: var(--v54-glass);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-sm), var(--v54-specular-top);
+}
+
+.tma-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+}
+
+.tma-seg-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tma-seg-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tma-select {
+  min-height: 36px;
+  padding: 6px 30px 6px 12px;
+  border-radius: var(--v54-radius-pill);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-card);
+  color: var(--v54-text);
+  font-family: inherit;
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--v54-text-secondary) 50%),
+                    linear-gradient(135deg, var(--v54-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.tma-select:hover {
+  border-color: var(--v54-border-strong);
+}
+
+.tma-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-accent-soft);
+  color: var(--v54-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.v54-btn-ink .tma-count-badge,
+.v54-btn-primary .tma-count-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .v54-btn-ink .tma-count-badge {
+  background: rgba(17, 18, 21, 0.16);
+  color: #111215;
+}
+
+/* Active Filter Chips Strip */
+.tma-active-filters {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+  padding: 0 var(--v54-space-1);
+}
+
+.tma-active-filters.is-visible {
+  display: flex;
+}
+
+.tma-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--v54-radius-pill);
+  border: 1px solid var(--v54-accent-border);
+  background: var(--v54-accent-soft);
+  color: var(--v54-accent);
+  font-family: inherit;
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tma-filter-chip:hover {
+  filter: brightness(0.95);
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. KPI Telemetry Strip (macOS Numbers Summary Tiles)
+ * ---------------------------------------------------------------------------- */
+.tma-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--v54-space-3);
+}
+
+.tma-kpi-cell {
+  background: var(--v54-card);
+  box-shadow: var(--v54-shadow-xs);
+  transition: border-color var(--v54-dur-fast) var(--v54-ease-apple),
+              box-shadow var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.tma-kpi-cell:hover {
+  border-color: var(--v54-border-strong);
+  box-shadow: var(--v54-shadow-sm);
+}
+
+.tma-kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tma-kpi-sub {
+  font-size: var(--v54-text-xs);
+  font-weight: 500;
+  color: var(--v54-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1120px) {
+  .tma-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tma-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Interactive Numbers Analytics Panel (Slide Distribution & Breakdown)
+ * ---------------------------------------------------------------------------- */
+.tma-analytics-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--v54-space-4);
+}
+
+.tma-analytics-section.is-hidden {
+  display: none;
+}
+
+.tma-chart-card {
+  gap: var(--v54-space-4);
+}
+
+.tma-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+}
+
+.tma-chart-title {
+  margin: 0;
+  font-size: var(--v54-text-base);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--v54-text);
+}
+
+.tma-chart-hint {
+  font-size: var(--v54-text-xs);
+  color: var(--v54-text-muted);
+}
+
+.tma-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(27, minmax(18px, 1fr));
+  align-items: end;
+  gap: 6px;
+  height: 156px;
+  padding: var(--v54-space-2) 0 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tma-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 18px;
+}
+
+.tma-bar-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--v54-text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tma-bar-track {
+  width: 100%;
+  max-width: 20px;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px;
+  background: var(--tma-bar-track);
+  overflow: hidden;
+  padding: 2px;
+}
+
+.tma-bar-fill {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--v54-accent);
+  opacity: 0.72;
+  transition: height var(--v54-dur-std) var(--v54-ease-spring),
+              opacity var(--v54-dur-fast) var(--v54-ease-apple),
+              background-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.tma-bar-col:hover .tma-bar-fill {
+  opacity: 1;
+}
+
+.tma-bar-col.is-selected .tma-bar-fill {
+  opacity: 1;
+  background: var(--v54-green);
+}
+
+.tma-bar-col.is-dimmed .tma-bar-fill {
+  opacity: 0.22;
+}
+
+.tma-bar-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--v54-text-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tma-bar-col.is-selected .tma-bar-label,
+.tma-bar-col.is-selected .tma-bar-count {
+  color: var(--v54-green-ink);
+  font-weight: 700;
+}
+
+.tma-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-3);
+}
+
+.tma-metric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tma-metric-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  color: var(--v54-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tma-progress-track {
+  height: 8px;
+  width: 100%;
+  border-radius: var(--v54-radius-pill);
+  background: var(--tma-bar-track);
+  overflow: hidden;
+}
+
+.tma-progress-fill {
+  height: 100%;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-accent);
+  transition: width var(--v54-dur-std) var(--v54-ease-apple);
+}
+
+.tma-progress-fill--green { background: var(--v54-green); }
+.tma-progress-fill--purple { background: var(--v54-purple); }
+.tma-progress-fill--amber { background: var(--v54-amber); }
+
+@media (max-width: 1040px) {
+  .tma-analytics-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. macOS Numbers × Marvis Sticky-Header Data Table
+ * ---------------------------------------------------------------------------- */
+.tma-table-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--v54-radius-card-lg);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-sm);
+  overflow: hidden;
+}
+
+.tma-table-card.is-hidden {
+  display: none;
+}
+
+.tma-table-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-3) var(--v54-space-4);
+  border-bottom: 1px solid var(--tma-row-divider);
+  background: var(--v54-card);
+}
+
+.tma-table-status-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--v54-space-2);
+  font-size: var(--v54-text-xs);
+  color: var(--v54-text-secondary);
+}
+
+.tma-table-scroll {
+  overflow: auto;
+  max-height: clamp(420px, calc(100dvh - 300px), 760px);
+  background: var(--v54-card);
+  -webkit-overflow-scrolling: touch;
+}
+
+.tma-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--v54-card);
+  font-size: var(--v54-text-sm);
+  line-height: 1.5;
+  color: var(--v54-text);
+}
+
+.tma-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 11px 12px;
+  text-align: left;
+  font-size: var(--v54-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--v54-text-secondary);
+  background: var(--tma-thead-bg);
+  border-bottom: 1px solid var(--v54-border-strong);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tma-table thead th.is-numeric {
+  text-align: right;
+}
+
+.tma-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tma-sort-btn:hover {
+  color: var(--v54-text);
+  background: var(--v54-subtle-alpha);
+}
+
+.tma-sort-ind {
+  font-size: 10px;
+  color: var(--v54-text-muted);
+  opacity: 0.55;
+}
+
+.tma-sort-btn.is-sorted .tma-sort-ind {
+  opacity: 1;
+  color: var(--v54-accent);
+}
+
+.tma-table tbody tr {
+  transition: background-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.tma-table tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--tma-row-divider);
+  vertical-align: middle;
+}
+
+.tma-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tma-table tbody tr:hover td {
+  background: var(--tma-row-hover);
+}
+
+.tma-table tbody tr.is-compared td {
+  background: var(--tma-row-selected);
+}
+
+.tma-col-select {
+  width: 44px;
+  text-align: center !important;
+}
+
+.tma-col-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.tma-col-citation {
+  min-width: 280px;
+  max-width: 560px;
+  color: var(--v54-text);
+}
+
+.tma-citation-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.tma-citation-btn:hover {
+  color: var(--v54-accent);
+}
+
+.tma-pn-pill {
+  font-family: var(--v54-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+}
+
+.tma-slide-pill {
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--v54-dur-fast) var(--v54-ease-spring),
+              background-color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.tma-slide-pill:hover {
+  background: var(--v54-accent-soft);
+  color: var(--v54-accent);
+  border-color: var(--v54-accent-border);
+}
+
+.tma-md5-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tma-md5-code {
+  padding: 3px 8px;
+  border-radius: var(--v54-radius-sm);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-subtle-alpha);
+  color: var(--v54-text-secondary);
+  font-family: var(--v54-font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color var(--v54-dur-fast) var(--v54-ease-apple),
+              color var(--v54-dur-fast) var(--v54-ease-apple);
+}
+
+.tma-md5-code:hover {
+  border-color: var(--v54-accent-border);
+  color: var(--v54-accent);
+}
+
+.tma-reuse-btn {
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.tma-reuse-btn:hover {
+  filter: brightness(0.95);
+}
+
+.tma-check-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tma-check-label:hover {
+  background: var(--v54-subtle-alpha);
+}
+
+.tma-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--v54-accent);
+  cursor: pointer;
+}
+
+.tma-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tma-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--v54-radius-pill);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-card);
+  color: var(--v54-text-secondary);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tma-icon-btn:hover {
+  background: var(--v54-subtle);
+  color: var(--v54-text);
+  border-color: var(--v54-border-strong);
+}
+
+.tma-empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-12) var(--v54-space-4);
+  text-align: center;
+  color: var(--v54-text-secondary);
+}
+
+.tma-empty-state.is-visible {
+  display: flex;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Responsive Mobile Table Card & Scroll Handling (44px Touch Targets)
+ * ---------------------------------------------------------------------------- */
+.tma-mobile-layout-toggle {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .tma-navbar .v54-nav-inner {
+    border-radius: var(--v54-radius-card-lg);
+    flex-wrap: wrap;
+    padding: var(--v54-space-2) var(--v54-space-3);
+  }
+
+  .tma-nav-spotlight {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .tma-brand-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tma-nav-spotlight {
+    min-height: var(--v54-touch-min);
+  }
+
+  .tma-spotlight-clear {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tma-select,
+  .tma-filter-chip,
+  .tma-icon-btn,
+  .tma-md5-code,
+  .tma-slide-pill,
+  .tma-reuse-btn,
+  .tma-citation-btn {
+    min-height: var(--v54-touch-min);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tma-check-label {
+    min-width: var(--v54-touch-min);
+    min-height: var(--v54-touch-min);
+  }
+
+  .tma-checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tma-mobile-layout-toggle {
+    display: inline-flex;
+  }
+
+  /* Card mode on mobile (default on <=768px unless .is-scroll-mode is active) */
+  .tma-table-scroll:not(.is-scroll-mode) {
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .tma-table-card:not(.is-scroll-mode-card) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .tma-table-card:not(.is-scroll-mode-card) .tma-table-statusbar {
+    border-radius: var(--v54-radius-card);
+    border: 1px solid var(--v54-border);
+    margin-bottom: var(--v54-space-3);
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table,
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody,
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tr,
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table thead {
+    display: none;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v54-space-3);
+    background: transparent;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody tr {
+    background: var(--v54-card);
+    border: 1px solid var(--v54-border);
+    border-radius: var(--v54-radius-card);
+    padding: var(--v54-space-3) var(--v54-space-4);
+    box-shadow: var(--v54-shadow-xs);
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody tr.is-compared {
+    border-color: var(--v54-accent);
+    background: var(--v54-card);
+    box-shadow: 0 0 0 2px var(--v54-accent-soft);
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--v54-space-3);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--tma-row-divider);
+    text-align: right;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: var(--v54-text-xs);
+    font-weight: 600;
+    color: var(--v54-text-muted);
+    text-align: left;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody td[data-col="citation"] {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .tma-table-scroll:not(.is-scroll-mode) .tma-table tbody tr:hover td {
+    background: transparent;
+  }
+
+  /* Scroll mode fallback on mobile still enforces 44px touch targets */
+  .tma-table-scroll.is-scroll-mode {
+    max-height: 70dvh;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Frosted Liquid Glass Comparison & Inspector Drawer
+ * ---------------------------------------------------------------------------- */
+.tma-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  justify-content: flex-end;
+  background: var(--v54-backdrop-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tma-drawer-backdrop.is-open {
+  display: flex;
+}
+
+.tma-drawer {
+  width: min(100%, 720px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--v54-glass-elevated);
+  backdrop-filter: var(--v54-glass-blur);
+  -webkit-backdrop-filter: var(--v54-glass-blur);
+  border-left: 1px solid var(--v54-glass-border);
+  box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+}
+
+.tma-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--v54-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-4);
+}
+
+.tma-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--v54-space-3);
+}
+
+.tma-compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v54-space-3);
+  padding: var(--v54-space-4);
+  border-radius: var(--v54-radius-card);
+  background: var(--v54-card);
+  border: 1px solid var(--v54-border);
+  box-shadow: var(--v54-shadow-xs);
+}
+
+.tma-compare-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tma-row-divider);
+  font-size: var(--v54-text-xs);
+}
+
+.tma-compare-k {
+  color: var(--v54-text-muted);
+  display: block;
+}
+
+.tma-compare-v {
+  color: var(--v54-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tma-diff-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--v54-radius-card);
+  border: 1px solid var(--v54-border);
+  background: var(--v54-card);
+}
+
+.tma-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--v54-text-xs);
+}
+
+.tma-diff-table th,
+.tma-diff-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--tma-row-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tma-diff-table th {
+  width: 110px;
+  color: var(--v54-text-muted);
+  font-weight: 600;
+  background: var(--tma-thead-bg);
+}
+
+/* Floating Toast Notification */
+.tma-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 150;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 18px;
+  border-radius: var(--v54-radius-pill);
+  background: var(--v54-pill-ink);
+  color: var(--v54-pill-ink-text);
+  font-size: var(--v54-text-xs);
+  font-weight: 600;
+  box-shadow: var(--v54-shadow-md);
+  transition: opacity var(--v54-dur-fast) var(--v54-ease-apple),
+              transform var(--v54-dur-std) var(--v54-ease-spring);
+}
+
+.tma-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tma-toolbar-glass,
+  .tma-drawer,
+  .tma-drawer-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
