@@ -12,6 +12,8 @@
 
 # tma-online-table
 
+> **Archived Deliverable (Read-Only)**: This static project deliverable is archived for reference. GitHub Pages remains live.
+
 via54Lab Sovereign Tooling.
 
 <!-- via54Lab-brand-footer:start -->
