@@ -1,7 +1,7 @@
 <!-- via54-gh-hero:start -->
 # tma-online-table
 
-> **[Archived Deliverable · Read-Only]** TMA 证据在线表——把 106 行 TMA 证据矩阵与幻灯片引用分布（P3–P31）固化成一张离线可查的静态网页，作为交付存档保留，不再接受新增需求与功能更新。
+> **[Archived Deliverable · Read-Only]** TMA 证据在线表——把 106 行 TMA 证据矩阵与幻灯片引用分布（P3–P31）固化成一张离线可查的静态网页，作为交付存档保留，不再接受新增需求与功能更新；GitHub Pages 站点保持在线可访问。
 
 **核心能力**
 
